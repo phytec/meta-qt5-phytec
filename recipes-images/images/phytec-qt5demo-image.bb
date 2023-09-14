@@ -22,6 +22,7 @@ IMAGE_INSTALL += "\
     \
     qt5-opengles2-test \
     phytec-qtdemo \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'virtualization', 'packagegroup-virtualization', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'qtwayland qtwayland-plugins weston weston-init', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'x11 wayland', 'weston-xwayland', '', d)} \
 "
