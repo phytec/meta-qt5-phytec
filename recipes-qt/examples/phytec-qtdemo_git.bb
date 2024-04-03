@@ -61,8 +61,7 @@ RDEPENDS:${PN} += "\
     gstreamer1.0-plugins-base-audioresample \
     gstreamer1.0-plugins-base-playback \
     gstreamer1.0-plugins-base-typefindfunctions \
-    gstreamer1.0-plugins-base-videoconvert \
-    gstreamer1.0-plugins-base-videoscale \
+    gstreamer1.0-plugins-base-videoconvertscale \
     gstreamer1.0-plugins-base-volume \
     gstreamer1.0-plugins-base-vorbis \
     gstreamer1.0-plugins-good-autodetect \
