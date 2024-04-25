@@ -86,7 +86,10 @@ do_install:append() {
     install -Dm 0644 ${WORKDIR}/${SERVICE} ${D}${systemd_system_unitdir}/phytec-qtdemo.service
 
     if ${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'true', 'false', d)}; then
-        install -Dm 0644 -o weston -g weston ${WORKDIR}/PhyKitDemo.conf ${D}/home/weston/.config/Phytec/PhyKitDemo.conf
+        install -dm 755 -o weston -g weston ${D}/home/weston
+        install -dm 755 -o weston -g weston ${D}/home/weston/.config
+        install -dm 755 -o weston -g weston ${D}/home/weston/.config/Phytec
+        install -m 644 -o weston -g weston ${WORKDIR}/PhyKitDemo.conf ${D}/home/weston/.config/Phytec/PhyKitDemo.conf
         install -d ${D}${nonarch_base_libdir}/udev/rules.d/
         install -m 0644 ${WORKDIR}/phytec-qtdemo-wl.rules ${D}${nonarch_base_libdir}/udev/rules.d/
     else
