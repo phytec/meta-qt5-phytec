@@ -1,0 +1,2 @@
+# allow pcm-948 leds brightness control for everyone
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="pcm-948:led[1-2]", RUN+="/bin/chmod a+w /sys%p/brightness"
